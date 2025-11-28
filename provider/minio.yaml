@@ -1,5 +1,5 @@
 identity:
-  author: aias00
+  author: leslie2046
   name: minio
   label:
     en_US: minio
@@ -9,11 +9,12 @@ identity:
     en_US: Tools for writing content to minio and reading from minio
     zh_Hans: Tools for writing content to minio and reading from minio
     pt_BR: Tools for writing content to minio and reading from minio
-  icon: minio.svg
+  icon: logo.svg
 
 tools:
   - tools/minio_reader.yaml
   - tools/minio_writer.yaml
+  - tools/minio_file_uploader.yaml
 extra:
   python:
     source: provider/minio.py

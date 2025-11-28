@@ -1,6 +1,6 @@
 identity:
   name: minio_writer
-  author: aias00
+  author: leslie2046
   label:
     en_US: minio_writer
     zh_Hans: MinIO写入工具

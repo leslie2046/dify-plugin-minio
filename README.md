@@ -1,6 +1,6 @@
 # Minio Plugin
 
-**Author:** [aias00](https://github.com/aias00)
+**Author:** [leslie2046](https://github.com/leslie2046/dify-plugin-minio)
 **Version:** 0.0.2
 **Type:** tool
 

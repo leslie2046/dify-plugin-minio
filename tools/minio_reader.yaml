@@ -1,6 +1,6 @@
 identity:
   name: minio_reader
-  author: aias00
+  author: leslie2046
   label:
     en_US: minio_reader
     zh_Hans: MinIO读取工具

@@ -1,0 +1,83 @@
+identity:
+  name: minio_file_uploader
+  author: leslie2046
+  label:
+    en_US: MinIO File Uploader
+    zh_Hans: MinIO文件上传工具
+    pt_BR: MinIO File Uploader
+description:
+  human:
+    en_US: A tool to upload files directly to a MinIO bucket.
+    zh_Hans: 将文件直接上传到MinIO存储桶的工具。
+    pt_BR: A tool to upload files directly to a MinIO bucket.
+  llm: A tool to upload files directly to a MinIO bucket.
+parameters:
+  - name: access_key
+    type: string
+    required: true
+    label:
+      en_US: MinIO Access Key
+      zh_Hans: MinIO访问密钥
+    human_description:
+      en_US: The access key for MinIO authentication.
+      zh_Hans: 用于MinIO身份验证的访问密钥。
+    llm_description: The access key for MinIO authentication.
+    form: form
+  - name: secret_key
+    type: string
+    required: true
+    label:
+      en_US: MinIO Secret Key
+      zh_Hans: MinIO秘密密钥
+    human_description:
+      en_US: The secret key for MinIO authentication.
+      zh_Hans: 用于MinIO身份验证的秘密密钥。
+    llm_description: The secret key for MinIO authentication.
+    form: form
+  - name: endpoint
+    type: string
+    required: true
+    label:
+      en_US: MinIO Endpoint URL
+      zh_Hans: MinIO端点URL
+    human_description:
+      en_US: The endpoint URL of the MinIO server (e.g., http://localhost:9000).
+      zh_Hans: MinIO服务器的端点URL（例如 http://localhost:9000）。
+    llm_description: The endpoint URL of the MinIO server.
+    form: form
+  - name: bucket_name
+    type: string
+    required: true
+    label:
+      en_US: Bucket Name
+      zh_Hans: 存储桶名称
+    human_description:
+      en_US: The name of the MinIO bucket to upload to.
+      zh_Hans: 要上传到的MinIO存储桶名称。
+    llm_description: The name of the MinIO bucket to upload to.
+    form: form
+  - name: file
+    type: file
+    required: true
+    label:
+      en_US: File to Upload
+      zh_Hans: 要上传的文件
+    human_description:
+      en_US: The file to be uploaded to MinIO.
+      zh_Hans: 要上传到MinIO的文件。
+    llm_description: The file to be uploaded to MinIO bucket.
+    form: llm
+  - name: object_name
+    type: string
+    required: false
+    label:
+      en_US: Object Name (Optional)
+      zh_Hans: 对象名称（可选）
+    human_description:
+      en_US: The name of the object/file in the MinIO bucket. If not provided, the original filename will be used.
+      zh_Hans: MinIO存储桶中的对象/文件名。如果未提供，将使用原始文件名。
+    llm_description: Optional custom name for the object in MinIO. Uses original filename if not provided.
+    form: llm
+extra:
+  python:
+    source: tools/minio_file_uploader.py
