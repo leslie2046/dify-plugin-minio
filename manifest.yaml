@@ -3,16 +3,12 @@ type: plugin
 author: leslie2046
 name: minio
 label:
-  en_US: minio
-  ja_JP: minio
-  zh_Hans: minio
-  pt_BR: minio
+  en_US: MinIO
+  zh_Hans: MinIO
 description:
   en_US: Tools for writing content to minio and reading from minio
-  ja_JP: Tools for writing content to minio and reading from minio
-  zh_Hans: Tools for writing content to minio and reading from minio
-  pt_BR: Tools for writing content to minio and reading from minio
-icon: logo.svg
+  zh_Hans: 用于向MinIO写入内容及从MinIO读取的工具
+icon: logo.png
 resource:
   memory: 268435456
   permission:

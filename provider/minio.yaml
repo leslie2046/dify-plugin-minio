@@ -9,7 +9,7 @@ identity:
     en_US: Tools for writing content to minio and reading from minio
     zh_Hans: Tools for writing content to minio and reading from minio
     pt_BR: Tools for writing content to minio and reading from minio
-  icon: logo.svg
+  icon: logo.png
 
 tools:
   - tools/minio_reader.yaml

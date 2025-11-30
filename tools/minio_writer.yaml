@@ -78,18 +78,6 @@ parameters:
       zh_Hans: MinIO存储桶中的对象/文件名。
     llm_description: A tool to write generated content to a MinIO bucket.
     form: llm
-  - name: content_type
-    type: string
-    required: false
-    default: application/octet-stream
-    label:
-      en_US: Content Type
-      zh_Hans: 文件类型
-    human_description:
-      en_US: The MIME type of the object (e.g., text/plain, image/jpeg, application/json). Defaults to application/octet-stream.
-      zh_Hans: 对象的MIME类型（例如 text/plain、image/jpeg、application/json）。默认为 application/octet-stream。
-    llm_description: The MIME type of the object to be written to MinIO.
-    form: llm
 extra:
   python:
     source: tools/minio_writer.py
