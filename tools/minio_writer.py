@@ -13,10 +13,13 @@ class MinioWriterTool(Tool):
         if not content or not object_name:
             yield self.create_json_message({"message": "Content and object_name are required"})
             return
-        access_key = tool_parameters.get("access_key")
-        secret_key = tool_parameters.get("secret_key")
-        endpoint = tool_parameters.get("endpoint")
+        
+        # Get credentials from provider runtime
+        access_key = self.runtime.credentials.get("access_key")
+        secret_key = self.runtime.credentials.get("secret_key")
+        endpoint = self.runtime.credentials.get("endpoint")
         bucket_name = tool_parameters.get("bucket_name")
+        
         try:
             minio_client = Minio(
                 endpoint.replace("http://", "").replace("https://", ""),

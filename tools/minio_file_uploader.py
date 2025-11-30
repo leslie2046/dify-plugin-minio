@@ -29,10 +29,10 @@ class MinioFileUploaderTool(Tool):
             else:
                 object_name = "uploaded_file"
         
-        # 从运行时凭据中获取MinIO配置
-        access_key = tool_parameters.get("access_key")
-        secret_key = tool_parameters.get("secret_key")
-        endpoint = tool_parameters.get("endpoint")
+        # Get credentials from provider runtime
+        access_key = self.runtime.credentials.get("access_key")
+        secret_key = self.runtime.credentials.get("secret_key")
+        endpoint = self.runtime.credentials.get("endpoint")
         bucket_name = tool_parameters.get("bucket_name")
 
         try:

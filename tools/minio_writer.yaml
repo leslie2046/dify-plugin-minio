@@ -12,39 +12,6 @@ description:
     pt_BR: A tool to write generated content to a MinIO bucket.
   llm: A tool to write generated content to a MinIO bucket.
 parameters:
-  - name: access_key
-    type: string
-    required: true
-    label:
-      en_US: MinIO Access Key
-      zh_Hans: MinIO访问密钥
-    human_description:
-      en_US: The access key for MinIO authentication.
-      zh_Hans: 用于MinIO身份验证的访问密钥。
-    llm_description: A tool to write generated content to a MinIO bucket.
-    form: form
-  - name: secret_key
-    type: string
-    required: true
-    label:
-      en_US: MinIO Secret Key
-      zh_Hans: MinIO秘密密钥
-    human_description:
-      en_US: The secret key for MinIO authentication.
-      zh_Hans: 用于MinIO身份验证的秘密密钥。
-    llm_description: A tool to write generated content to a MinIO bucket.
-    form: form
-  - name: endpoint
-    type: string
-    required: true
-    label:
-      en_US: MinIO Endpoint URL
-      zh_Hans: MinIO端点URL
-    human_description:
-      en_US: The endpoint URL of the MinIO server (e.g., http://localhost:9000).
-      zh_Hans: MinIO服务器的端点URL（例如 http://localhost:9000）。
-    llm_description: A tool to write generated content to a MinIO bucket.
-    form: form
   - name: bucket_name
     type: string
     required: true
