@@ -6,8 +6,8 @@ label:
   en_US: MinIO
   zh_Hans: MinIO
 description:
-  en_US: Tools for writing content to minio and reading from minio
-  zh_Hans: 用于向MinIO写入内容及从MinIO读取的工具
+  en_US: Tools for writing content to MinIO and reading from MinIO
+  zh_Hans: 用于向 MinIO 写入内容及从 MinIO 读取的工具
 icon: logo.png
 resource:
   memory: 268435456

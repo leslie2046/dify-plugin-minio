@@ -2,25 +2,25 @@ credentials_for_provider:
   access_key:
     label:
       en_US: Access Key
-      zh_Hans: 访问密钥
+      zh_Hans: 访问密钥 ID
     placeholder:
       en_US: Please input your MinIO Access Key
-      zh_Hans: 请输入你的MinIO访问密钥
+      zh_Hans: 请输入你的 MinIO 身份验证的访问密钥 ID
     help:
       en_US: The access key for MinIO authentication
-      zh_Hans: 用于MinIO身份验证的访问密钥
+      zh_Hans: 用于 MinIO 身份验证的访问密钥 ID
     required: true
     type: text-input
   secret_key:
     label:
       en_US: Secret Key
-      zh_Hans: 秘密密钥
+      zh_Hans: 访问密钥
     placeholder:
       en_US: Please input your MinIO Secret Key
-      zh_Hans: 请输入你的MinIO秘密密钥
+      zh_Hans: 请输入你的 MinIO 身份验证的访问密钥
     help:
       en_US: The secret key for MinIO authentication
-      zh_Hans: 用于MinIO身份验证的秘密密钥
+      zh_Hans: 用于 MinIO 身份验证的访问密钥
     required: true
     type: secret-input
   endpoint:
@@ -29,10 +29,10 @@ credentials_for_provider:
       zh_Hans: 端点URL
     placeholder:
       en_US: Please input your MinIO Endpoint URL (e.g., http://localhost:9000)
-      zh_Hans: 请输入你的MinIO端点URL（例如 http://localhost:9000）
+      zh_Hans: 请输入你的 MinIO 服务器的端点 URL（例如 http://localhost:9000）
     help:
       en_US: The endpoint URL of the MinIO server
-      zh_Hans: MinIO服务器的端点URL
+      zh_Hans: MinIO 服务器的端点 URL
     required: true
     type: text-input
 
@@ -43,8 +43,8 @@ identity:
     en_US: MinIO
     zh_Hans: MinIO
   description:
-    en_US: Tools for writing content to minio and reading from minio
-    zh_Hans: 用于向MinIO写入内容及从MinIO读取的工具
+    en_US: Tools for writing content to MinIO and reading from MinIO
+    zh_Hans: 用于向 MinIO 写入内容及从 MinIO 读取的工具
   icon: logo.png
 
 tools:
