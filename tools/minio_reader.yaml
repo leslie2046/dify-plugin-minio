@@ -3,12 +3,12 @@ identity:
   author: leslie2046
   label:
     en_US: minio_reader
-    zh_Hans: MinIO读取工具
+    zh_Hans: MinIO 读取工具
     pt_BR: minio_reader
 description:
   human:
     en_US: A tool to read content from a MinIO bucket.
-    zh_Hans: 从MinIO存储桶读取内容的工具。
+    zh_Hans: 从 MinIO 存储桶读取内容的工具。
     pt_BR: A tool to read content from a MinIO bucket.
   llm: A tool to read content from a MinIO bucket.
 parameters:
@@ -20,7 +20,7 @@ parameters:
       zh_Hans: 存储桶名称
     human_description:
       en_US: The name of the MinIO bucket to write to.
-      zh_Hans: 要写入的MinIO存储桶名称。
+      zh_Hans: 要写入的 MinIO 存储桶名称。
     llm_description: A tool to read content from a MinIO bucket.
     form: form
   - name: object_name
@@ -31,7 +31,7 @@ parameters:
       zh_Hans: 对象名称
     human_description:
       en_US: The name of the object/file in the MinIO bucket.
-      zh_Hans: MinIO存储桶中的对象/文件名。
+      zh_Hans: MinIO 存储桶中的对象/文件名。
     llm_description: A tool to read content from a MinIO bucket.
     form: llm
 extra:

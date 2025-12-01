@@ -1,0 +1,61 @@
+identity:
+  name: minio_uploader
+  author: leslie2046
+  label:
+    en_US: MinIO Uploader
+    zh_Hans: MinIO上传工具
+    pt_BR: MinIO Uploader
+description:
+  human:
+    en_US: A unified tool to upload text content or files to a MinIO bucket.
+    zh_Hans: 统一的MinIO上传工具，支持文本内容和文件上传。
+    pt_BR: A unified tool to upload text content or files to a MinIO bucket.
+  llm: A unified tool to upload text content or files to a MinIO bucket. You must provide either 'file' or 'content' parameter. If both are provided, 'file' takes priority.
+parameters:
+  - name: bucket_name
+    type: string
+    required: true
+    label:
+      en_US: Bucket Name
+      zh_Hans: 存储桶名称
+    human_description:
+      en_US: The name of the MinIO bucket to upload to.
+      zh_Hans: 要上传到的MinIO存储桶名称。
+    llm_description: The name of the MinIO bucket to upload to.
+    form: form
+  - name: object_name
+    type: string
+    required: false
+    label:
+      en_US: Object Name
+      zh_Hans: 对象名称
+    human_description:
+      en_US: The name of the object/file in the MinIO bucket. Required for text content; optional for files (uses original filename if not provided).
+      zh_Hans: MinIO存储桶中的对象/文件名。文本内容必填；文件上传时可选（未提供时使用原始文件名）。
+    llm_description: The name of the object in MinIO. Required for text content; optional for files.
+    form: llm
+  - name: content
+    type: string
+    required: false
+    label:
+      en_US: Text Content
+      zh_Hans: 文本内容
+    human_description:
+      en_US: "The text content to be uploaded to MinIO. Note: If both 'file' and 'content' are provided, 'file' takes priority."
+      zh_Hans: "要上传到MinIO的文本内容。注意：如果同时提供 'file' 和 'content'，将优先使用 'file'。"
+    llm_description: "Text content to upload. If both 'file' and 'content' are provided, 'file' takes priority."
+    form: llm
+  - name: file
+    type: file
+    required: false
+    label:
+      en_US: File to Upload
+      zh_Hans: 要上传的文件
+    human_description:
+      en_US: "The file to be uploaded to MinIO. This parameter takes priority over 'content'."
+      zh_Hans: "要上传到MinIO的文件。此参数优先于 'content' 参数。"
+    llm_description: "File to upload. This takes priority over 'content' parameter if both are provided."
+    form: llm
+extra:
+  python:
+    source: tools/minio_uploader.py

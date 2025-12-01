@@ -1,4 +1,4 @@
-version: 0.0.4
+version: 0.0.5
 type: plugin
 author: leslie2046
 name: minio
@@ -6,8 +6,8 @@ label:
   en_US: MinIO
   zh_Hans: MinIO
 description:
-  en_US: Tools for writing content to MinIO and reading from MinIO
-  zh_Hans: 用于向 MinIO 写入内容及从 MinIO 读取的工具
+  en_US: Comprehensive MinIO integration tools for reading, writing text content, and uploading files
+  zh_Hans: 功能完整的 MinIO 集成工具，支持读取、写入文本内容和上传文件
 icon: logo.png
 resource:
   memory: 268435456

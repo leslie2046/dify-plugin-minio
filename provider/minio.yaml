@@ -51,6 +51,7 @@ tools:
   - tools/minio_reader.yaml
   - tools/minio_writer.yaml
   - tools/minio_file_uploader.yaml
+  - tools/minio_uploader.yaml
 extra:
   python:
     source: provider/minio.py
