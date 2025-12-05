@@ -1,0 +1,75 @@
+identity:
+  name: minio_list_objects
+  author: leslie2046
+  label:
+    en_US: MinIO List Objects
+    zh_Hans: MinIO对象列表
+    pt_BR: MinIO List Objects
+description:
+  human:
+    en_US: A tool to list objects in a MinIO bucket with optional prefix filtering and recursive listing.
+    zh_Hans: 列出MinIO存储桶中的对象，支持按前缀过滤和递归查找。
+    pt_BR: A tool to list objects in a MinIO bucket with optional prefix filtering and recursive listing.
+  llm: List all objects in a MinIO bucket. Supports prefix filtering and recursive listing. Returns object names, sizes, last modified times, and other metadata.
+parameters:
+  - name: bucket_name
+    type: string
+    required: true
+    label:
+      en_US: Bucket Name
+      zh_Hans: 存储桶名称
+    human_description:
+      en_US: The name of the MinIO bucket to list objects from.
+      zh_Hans: 要列出对象的MinIO存储桶名称。
+    llm_description: The name of the MinIO bucket to list objects from.
+    form: form
+  - name: prefix
+    type: string
+    required: false
+    label:
+      en_US: Prefix Filter
+      zh_Hans: 前缀过滤
+    human_description:
+      en_US: "Optional prefix to filter objects. For example, 'documents/' will only list objects starting with 'documents/'."
+      zh_Hans: "可选的对象名称前缀过滤。例如，'documents/' 将只列出以 'documents/' 开头的对象。"
+    llm_description: "Optional prefix to filter objects by name. Example: 'images/' to list only objects in the images folder."
+    form: llm
+  - name: recursive
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Recursive
+      zh_Hans: 递归查找
+    human_description:
+      en_US: "If true, list objects recursively (include subdirectories). If false, list only objects in the current 'folder' level."
+      zh_Hans: "如果为true，递归列出所有对象（包括子目录）。如果为false，仅列出当前'文件夹'级别的对象。"
+    llm_description: "Set to true for recursive listing including all subdirectories. Set to false for folder-like listing."
+    form: llm
+  - name: max_results
+    type: number
+    required: false
+    default: 100
+    label:
+      en_US: Max Results
+      zh_Hans: 最大结果数
+    human_description:
+      en_US: "Maximum number of objects to return. Default is 100."
+      zh_Hans: "返回的最大对象数量。默认为100。"
+    llm_description: "Maximum number of objects to return in the result. Default is 100."
+    form: llm
+  - name: include_metadata
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Include Metadata
+      zh_Hans: 包含元数据
+    human_description:
+      en_US: "If true, fetch full metadata for each object using stat_object (slower). If false, only basic info is returned."
+      zh_Hans: "如果为true，使用stat_object获取每个对象的完整元数据（较慢）。如果为false，仅返回基本信息。"
+    llm_description: "Set to true to fetch full metadata (content_type, user metadata) for each object. This is slower as it requires an additional API call per object."
+    form: llm
+extra:
+  python:
+    source: tools/minio_list_objects.py

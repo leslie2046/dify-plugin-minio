@@ -56,6 +56,17 @@ parameters:
       zh_Hans: "要上传到MinIO的文件。此参数优先于 'content' 参数。"
     llm_description: "File to upload. This takes priority over 'content' parameter if both are provided."
     form: llm
+  - name: metadata
+    type: string
+    required: false
+    label:
+      en_US: Custom Metadata
+      zh_Hans: 自定义元数据
+    human_description:
+      en_US: "Custom metadata in JSON format, e.g., {\"author\": \"John\", \"version\": \"1.0\"}. These will be stored as object metadata with 'x-amz-meta-' prefix."
+      zh_Hans: "JSON格式的自定义元数据，例如：{\"author\": \"张三\", \"version\": \"1.0\"}。这些元数据将以 'x-amz-meta-' 前缀存储。"
+    llm_description: "Optional custom metadata in JSON format. Example: {\"author\": \"John\", \"category\": \"documents\"}. These will be stored as S3-compatible object metadata."
+    form: llm
 extra:
   python:
     source: tools/minio_uploader.py

@@ -2,6 +2,7 @@ from collections.abc import Generator
 from typing import Any
 
 import io
+import json
 from minio import Minio
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
@@ -11,6 +12,7 @@ class MinioFileUploaderTool(Tool):
         # Get file and configuration
         file_param = tool_parameters.get("file")
         object_name = tool_parameters.get("object_name")
+        metadata_str = tool_parameters.get("metadata")
         
         # Validate file parameter
         if not file_param:
@@ -20,6 +22,22 @@ class MinioFileUploaderTool(Tool):
         # If no object_name specified, use the original filename
         if not object_name:
             object_name = file_param.filename if hasattr(file_param, 'filename') else "uploaded_file"
+        
+        # 解析自定义metadata
+        metadata = None
+        if metadata_str:
+            try:
+                metadata = json.loads(metadata_str)
+                if not isinstance(metadata, dict):
+                    yield self.create_json_message({
+                        "message": "Metadata must be a valid JSON object (key-value pairs)"
+                    })
+                    return
+            except json.JSONDecodeError as e:
+                yield self.create_json_message({
+                    "message": f"Invalid metadata JSON format: {str(e)}"
+                })
+                return
         
         # Get credentials from provider runtime
         access_key = self.runtime.credentials.get("access_key")
@@ -54,10 +72,14 @@ class MinioFileUploaderTool(Tool):
                 object_name,
                 data=file_stream,
                 length=file_size,
-                content_type=content_type
+                content_type=content_type,
+                metadata=metadata
             )
             
-            yield self.create_text_message(f"File successfully uploaded to {bucket_name}/{object_name}")
+            success_msg = f"File successfully uploaded to {bucket_name}/{object_name}"
+            if metadata:
+                success_msg += f" with metadata: {json.dumps(metadata, ensure_ascii=False)}"
+            yield self.create_text_message(success_msg)
             
         except Exception as e:
             yield self.create_json_message({"message": f"Upload Failed: {str(e)}"})
