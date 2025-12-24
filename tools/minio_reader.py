@@ -25,7 +25,18 @@ class MinioReaderTool(Tool):
             content_bytes = response.read()
             response.close()
             response.release_conn()
-            yield self.create_text_message(f"File read from {bucket_name}/{object_name}")
+            try:
+                content_str = content_bytes.decode('utf-8')
+                result_type = 'text'
+                yield self.create_json_message({
+                    "content": content_str,
+                    "type": result_type,
+                    "mime_type": mime_type,
+                    "filename": object_name
+                })
+                yield self.create_text_message(f"Text content read from {bucket_name}/{object_name} successfully")
+            except UnicodeDecodeError:
+                yield self.create_text_message(f"Binary read from {bucket_name}/{object_name}.")
             yield self.create_blob_message(
                 blob=content_bytes,
                 meta={
